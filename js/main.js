@@ -21,7 +21,7 @@ document.querySelectorAll('.slot').forEach(slot => {
   });
 });
 
-// Show how long ago the latest commit to this repository was made.
+// Show the age of the latest push to this repository.
 const updated = document.getElementById('repo-updated');
 const updatedTime = updated?.querySelector('time');
 if (updated && updatedTime) {
@@ -39,26 +39,34 @@ if (updated && updatedTime) {
     return `${Math.floor(months / 12)} y ago`;
   };
 
-  fetch('https://api.github.com/repos/NobodyTheKat/NobodyTheKat.github.io/commits?per_page=1', {
-    headers: { Accept: 'application/vnd.github+json' }
+  // Keep the label visible even if GitHub's API is unavailable or rate-limited.
+  updated.hidden = false;
+  updatedTime.textContent = 'checking…';
+
+  fetch('https://api.github.com/repos/NobodyTheKat/NobodyTheKat.github.io', {
+    headers: { Accept: 'application/vnd.github+json' },
+    cache: 'no-store'
   })
     .then(response => {
       if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
       return response.json();
     })
-    .then(commits => {
-      const dateString = commits[0]?.commit?.committer?.date ?? commits[0]?.commit?.author?.date;
-      const date = dateString ? new Date(dateString) : null;
-      if (!date || Number.isNaN(date.getTime())) return;
+    .then(repository => {
+      const date = repository.pushed_at ? new Date(repository.pushed_at) : null;
+      if (!date || Number.isNaN(date.getTime())) throw new Error('GitHub API did not return a valid pushed_at date');
       const renderAge = () => {
         updatedTime.textContent = formatAge(date);
         updatedTime.dateTime = date.toISOString();
+        updatedTime.title = `Last repository push: ${date.toLocaleString()}`;
       };
-      updated.hidden = false;
       renderAge();
       window.setInterval(renderAge, 60_000);
     })
-    .catch(error => console.warn('Could not load repository update time:', error));
+    .catch(error => {
+      console.warn('Could not load repository update time:', error);
+      updatedTime.textContent = 'time unavailable';
+      updated.removeAttribute('hidden');
+    });
 }
 
 document.body.appendChild(
