@@ -1,19 +1,12 @@
 import { createGradualBlur } from './gradualblur.js';
+import { createStrokeText } from './stroketext.js';
 
-// Split Text: spezza il titolo in span animati con delay scalare
-const h1 = document.getElementById('name');
-const chars = [...h1.textContent];
-h1.textContent = '';
-chars.forEach((ch, i) => {
-  const span = document.createElement('span');
-  span.className = 'letter';
-  span.style.setProperty('--i', i);
-  span.textContent = ch === ' ' ? '\u00A0' : ch;
-  h1.appendChild(span);
-});
+// Draw the page title as animated SVG lettering.
+const heading = document.getElementById('name');
+if (heading) createStrokeText(heading);
 
 // Spotlight Card: la posizione del mouse pilota il radial-gradient di ogni slot
-document.querySelectorAll('.slot').forEach(slot => {
+ document.querySelectorAll('.slot').forEach(slot => {
   slot.addEventListener('pointermove', e => {
     const r = slot.getBoundingClientRect();
     slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');

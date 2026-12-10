@@ -1,0 +1,38 @@
+/* StrokeText-inspired SVG heading treatment (vanilla JS adaptation). */
+.stroke-text__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  visibility: hidden;
+}
+
+.stroke-text__svg--ready {
+  visibility: visible;
+}
+
+.stroke-text__char {
+  fill: transparent;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation:
+    nk-stroke-draw 1.1s cubic-bezier(.16, 1, .3, 1) calc(var(--char-index) * 45ms) forwards,
+    nk-stroke-fill .45s ease calc(1s + var(--char-index) * 45ms) forwards;
+}
+
+@keyframes nk-stroke-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes nk-stroke-fill {
+  to { fill: currentColor; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke-text__char {
+    fill: currentColor;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
