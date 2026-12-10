@@ -1,4 +1,93 @@
-  .avatar-trigger .hold-button__clip,
-  .avatar-trigger .hold-button__pulse {
-    display: none;
-  }
+@font-face{font-family:"Minecraft";src:url(../assets/minecraft.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#1b1d22; --slot:#2a2d35; --slot-hi:#3a3e49; --edge:#0e0f12;
+  --text:#e6e8ec; --muted:#9aa1ae; --diamond:#4eeed4; --diamond-dim:#1f8f80;
+  --cur:auto;
+}
+*{box-sizing:border-box;cursor:var(--cur)}
+html{background:var(--bg)}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font:1.25rem/1.5 "Minecraft",monospace;
+  background:repeating-conic-gradient(#202329 0 25%,#1b1d22 0 50%) 0 0/32px 32px;
+  -webkit-font-smoothing:none;
+  position:relative;
+}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:clamp(2rem,8vw,6rem) 1.25rem 4rem}
+.id{display:flex;align-items:center;gap:min(1.25rem,3vw);margin-bottom:1.5rem}
+
+/* Reserve the avatar's space before JavaScript inserts the button, preventing the title from jumping. */
+#avatar-slot{flex:0 0 clamp(56px,14vw,112px);width:clamp(56px,14vw,112px);height:clamp(56px,14vw,112px)}
+#avatar-slot .hold-button.avatar-trigger{
+  width:100%;height:100%;
+  padding:0;border:4px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;
+  opacity:1;animation:none;
+}
+.avatar-trigger .hold-button__label,.avatar-trigger .hold-button__label--fill{width:100%;height:100%}
+.avatar-trigger img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.avatar-trigger .hold-button__clip{clip-path:none}
+
+/* Keep the avatar stationary while it is held; hide the duplicated liquid/fill layers only here. */
+#avatar-slot .hold-button.avatar-trigger,
+#avatar-slot .hold-button.avatar-trigger[data-phase='holding'][data-input='pointer']{
+  transform:none;
+  transition:none;
+}
+#avatar-slot .avatar-trigger .hold-button__clip,
+#avatar-slot .avatar-trigger .hold-button__pulse{
+  display:none;
+}
+
+/* --- StrokeText-inspired reveal for the page title --- */
+h1{font-size:min(4rem,6.2vw);white-space:nowrap;min-width:0;line-height:1.2;margin:0;padding-bottom:.12em;
+   font-weight:400;color:var(--diamond);text-shadow:.07em .07em 0 var(--diamond-dim);overflow:visible}
+
+/* Animate the intro copy and each navigation card with a staggered blur reveal. */
+main>p{max-width:34rem;margin:0 0 3rem;opacity:0;
+  animation:nk-blur-up .8s cubic-bezier(.22,1,.36,1) .35s both}
+main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;color:var(--muted);animation-delay:.45s}
+.repo-updated time{color:var(--diamond)}
+.hotbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+
+/* --- "Spotlight Card" hover (hotbar slots) --- */
+.slot{
+  position:relative;overflow:hidden;display:block;padding:1.1rem 1rem 1rem;text-decoration:none;color:var(--text);
+  background:var(--slot);border:4px solid var(--edge);
+  box-shadow:inset 4px 4px 0 var(--slot-hi),inset -4px -4px 0 #1d1f25;
+  transition:transform .12s ease,background .12s ease;
+  opacity:0;animation:nk-blur-up .75s cubic-bezier(.22,1,.36,1) both;
+}
+.slot:nth-child(1){animation-delay:.45s}
+.slot:nth-child(2){animation-delay:.52s}
+.slot:nth-child(3){animation-delay:.59s}
+.slot:nth-child(4){animation-delay:.66s}
+.slot:nth-child(5){animation-delay:.73s}
+.slot:nth-child(6){animation-delay:.8s}
+.slot:nth-child(7){animation-delay:.87s}
+.slot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(78,238,212,.28),transparent 70%)}
+.slot:hover,.slot:focus-visible{background:var(--slot-hi);transform:translateY(-3px);outline:4px solid var(--diamond);outline-offset:2px}
+.slot:hover::before,.slot:focus-visible::before{opacity:1}
+.slot b{display:block;font-weight:400;font-size:1.4rem;color:var(--diamond)}
+.slot span{color:var(--muted);font-size:1.05rem;overflow-wrap:anywhere}
+
+@keyframes nk-blur-up{
+  from{opacity:0;filter:blur(10px);transform:translateY(24px)}
+  to{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+
+/* --- Overlay della lanyard card: fullscreen --- */
+.reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
+.reveal-overlay[hidden]{display:none}
+#lanyard-mount{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh}
+body.revealing main{display:none}
+
+@media (hover:hover) and (pointer:fine){:root{--cur:image-set(url(../assets/cursor.png) 2x) 2 2, auto}}
+@media (prefers-reduced-motion:reduce){
+  .slot{transition:none;opacity:1;animation:none}
+  .letter,main>p,#avatar-slot .hold-button{opacity:1;filter:none;animation:none;transform:none}
+}
+
+h1{user-select:none}
+img{-webkit-user-drag:none;user-drag:none}
+.slot{-webkit-user-drag:none;user-drag:none}
