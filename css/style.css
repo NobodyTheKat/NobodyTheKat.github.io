@@ -54,10 +54,10 @@ p{max-width:34rem;margin:0 0 3rem;opacity:0;animation:nk-fade .6s ease .55s forw
 @keyframes nk-in{to{opacity:1;transform:none}}
 @keyframes nk-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* --- Overlay della lanyard card: nasconde il contenuto, lo sfondo (pattern del body) resta visibile --- */
+/* --- Overlay della lanyard card: fullscreen --- */
 .reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
 .reveal-overlay[hidden]{display:none}
-#lanyard-mount{width:min(420px,86vw);height:min(560px,70vh)}
+#lanyard-mount{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh}
 body.revealing main{display:none}
 
 @media (hover:hover) and (pointer:fine){:root{--cur:image-set(url(../assets/cursor.png) 2x) 2 2, auto}}
