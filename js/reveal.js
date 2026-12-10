@@ -20,7 +20,7 @@ const openReveal = () => {
         strapImage: 'assets/lanyard-strap.png',
         imageFit: 'cover',
         cardColor: '#2a2d35',
-        finish: 'glossy',
+        finish: 'holographic',
         metal: 'silver',
         size: 0.62,
         anchor: 'center',
