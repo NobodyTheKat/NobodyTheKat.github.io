@@ -16,11 +16,12 @@ body{
 main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:clamp(2rem,8vw,6rem) 1.25rem 4rem}
 .id{display:flex;align-items:center;gap:min(1.25rem,3vw);margin-bottom:1.5rem}
 
-/* --- Avatar: diventa il trigger della card (HoldButton, riempimento dal basso) --- */
+/* Reserve the avatar's space before JavaScript inserts the button, preventing the title from jumping. */
+#avatar-slot{flex:0 0 clamp(56px,14vw,112px);width:clamp(56px,14vw,112px);height:clamp(56px,14vw,112px)}
 #avatar-slot .hold-button.avatar-trigger{
-  width:clamp(56px,14vw,112px);height:clamp(56px,14vw,112px);
+  width:100%;height:100%;
   padding:0;border:4px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;
-  opacity:0;animation:nk-blur-up .8s cubic-bezier(.22,1,.36,1) .08s both;
+  opacity:1;animation:none;
 }
 .avatar-trigger .hold-button__label,.avatar-trigger .hold-button__label--fill{width:100%;height:100%}
 .avatar-trigger img{display:block;width:100%;height:100%;image-rendering:pixelated}
@@ -36,6 +37,8 @@ h1{font-size:min(4rem,6.2vw);white-space:nowrap;min-width:0;line-height:1.2;marg
 /* Animate the intro copy and each navigation card with a staggered blur reveal. */
 main>p{max-width:34rem;margin:0 0 3rem;opacity:0;
   animation:nk-blur-up .8s cubic-bezier(.22,1,.36,1) .35s both}
+main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;color:var(--muted);animation-delay:.45s}
+.repo-updated time{color:var(--diamond)}
 .hotbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
 
 /* --- "Spotlight Card" hover (hotbar slots) --- */
