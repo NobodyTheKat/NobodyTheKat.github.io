@@ -1,7 +1,7 @@
 import { createHoldButton } from './holdbutton.js';
 import { createLanyard } from './lanyard.js';
 
-const heheSlot = document.getElementById('hehe-slot');
+const avatarSlot = document.getElementById('avatar-slot');
 const overlay = document.getElementById('reveal-overlay');
 const mount = document.getElementById('lanyard-mount');
 let lanyardInstance = null;
@@ -30,26 +30,28 @@ const closeReveal = () => {
   lanyardInstance = null;
 };
 
-// Chiude solo se si clicca lo sfondo dell'overlay, non la card (che e' trascinabile)
-overlay.addEventListener('click', e => {
-  if (e.target === overlay) closeReveal();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !overlay.hidden) closeReveal();
-});
-
-if (heheSlot) {
+if (avatarSlot) {
+  const face = '<img src="assets/nobodyhead.png" alt="NobodyTheKat\'s face">';
   const button = createHoldButton({
-    idleHTML: '<b>hehe</b><span>secret</span>',
-    doneHTML: '<b>hehe</b><span>shown!</span>',
-    backgroundColor: 'var(--slot)',
-    fillColor: 'var(--diamond)',
-    textColor: 'var(--text)',
-    fillTextColor: 'var(--bg)',
+    idleHTML: face,
+    doneHTML: face,
+    backgroundColor: 'transparent',
+    fillColor: 'color-mix(in srgb, var(--diamond) 55%, transparent)',
+    textColor: 'transparent',
+    fillTextColor: 'transparent',
     radius: 0,
-    holdTime: 1400,
-    resetAfter: 1400,
-    onHold: openReveal
+    holdTime: 850,
+    resetAfter: 350,
+    glow: false,
+    wave: false,
+    className: 'avatar-trigger',
+    fillDirection: 'up',
+    // tieni premuto per mostrare la card; tieni premuto di nuovo per chiuderla
+    // (niente "click fuori per chiudere", e niente doppia apertura)
+    onHold: () => {
+      if (lanyardInstance) closeReveal();
+      else openReveal();
+    }
   });
-  heheSlot.appendChild(button);
+  avatarSlot.appendChild(button);
 }

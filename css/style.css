@@ -13,18 +13,22 @@ body{
   -webkit-font-smoothing:none;
   position:relative;
 }
-#grid{position:fixed;inset:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:clamp(2rem,8vw,6rem) 1.25rem 4rem}
 .id{display:flex;align-items:center;gap:min(1.25rem,3vw);margin-bottom:1.5rem}
-.id img{flex:none;width:clamp(56px,14vw,112px);height:clamp(56px,14vw,112px);image-rendering:pixelated;border:4px solid var(--edge);display:block;
-  opacity:0;transform:scale(.85);animation:nk-fade .5s ease forwards}
+
+/* --- Avatar: diventa il trigger della card (HoldButton, riempimento dal basso) --- */
+#avatar-slot .hold-button.avatar-trigger{
+  width:clamp(56px,14vw,112px);height:clamp(56px,14vw,112px);
+  padding:0;border:4px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;
+  opacity:0;animation:nk-fade .5s ease forwards;
+}
+.avatar-trigger .hold-button__label,.avatar-trigger .hold-button__label--fill{width:100%;height:100%}
+.avatar-trigger img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.avatar-trigger .hold-button__clip{clip-path:none}
 
 /* --- "Split Text" letter-in (h1) --- */
-h1{font-size:min(4rem,6.2vw);white-space:nowrap;min-width:0;line-height:1;margin:0;font-weight:400;
-   background:linear-gradient(100deg,var(--diamond) 40%,#fff 50%,var(--diamond) 60%);
-   background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-   text-shadow:.07em .07em 0 var(--diamond-dim);
-   animation:nk-shine 5s linear 1.1s infinite}
+h1{font-size:min(4rem,6.2vw);white-space:nowrap;min-width:0;line-height:1.2;margin:0;padding-bottom:.12em;
+   font-weight:400;color:var(--diamond);text-shadow:.07em .07em 0 var(--diamond-dim);overflow:visible}
 .letter{display:inline-block;opacity:0;transform:translateY(.5em) scale(.9);
   animation:nk-in .55s cubic-bezier(.16,1,.3,1) forwards;
   animation-delay:calc(var(--i,0) * 45ms + .1s)}
@@ -49,12 +53,15 @@ p{max-width:34rem;margin:0 0 3rem;opacity:0;animation:nk-fade .6s ease .55s forw
 
 @keyframes nk-in{to{opacity:1;transform:none}}
 @keyframes nk-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes nk-shine{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* --- Overlay della lanyard card: nasconde il contenuto, lo sfondo (pattern del body) resta visibile --- */
+.reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
+.reveal-overlay[hidden]{display:none}
+.reveal-overlay__lanyard{width:min(420px,86vw);height:min(560px,70vh)}
+body.revealing main{display:none}
 
 @media (hover:hover) and (pointer:fine){:root{--cur:image-set(url(../assets/cursor.png) 2x) 2 2, auto}}
 @media (prefers-reduced-motion:reduce){
   .slot{transition:none}
-  .letter,p,.hotbar,.id img{opacity:1;animation:none;transform:none}
-  h1{animation:none;background:none;-webkit-background-clip:unset;background-clip:unset;color:var(--diamond)}
-  #grid{display:none}
+  .letter,p,.hotbar,#avatar-slot .hold-button{opacity:1;animation:none;transform:none}
 }

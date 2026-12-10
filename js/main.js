@@ -1,3 +1,5 @@
+import { createFallingText } from './fallingtext.js';
+
 // Split Text: spezza il titolo in span animati con delay scalare
 const h1 = document.getElementById('name');
 const chars = [...h1.textContent];
@@ -19,34 +21,19 @@ document.querySelectorAll('.slot').forEach(slot => {
   });
 });
 
-// Dot Grid: sfondo a puntini con leggero parallasse verso il cursore
-const canvas = document.getElementById('grid');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (canvas && !reduced) {
-  const ctx = canvas.getContext('2d');
-  const SPACING = 28;
-  let w, h, mx = innerWidth / 2, my = innerHeight / 2;
-
-  const resize = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
-  addEventListener('resize', resize);
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
-  resize();
-
-  (function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const ox = (mx - w / 2) / w * SPACING * 0.4;
-    const oy = (my - h / 2) / h * SPACING * 0.4;
-    ctx.fillStyle = 'rgba(78,238,212,0.08)';
-    for (let x = -SPACING; x < w + SPACING; x += SPACING) {
-      for (let y = -SPACING; y < h + SPACING; y += SPACING) {
-        const dx = x + ox, dy = y + oy;
-        const dist = Math.hypot(dx - mx, dy - my);
-        const r = Math.max(0.6, 2.2 - dist / 260);
-        ctx.beginPath();
-        ctx.arc(dx, dy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    requestAnimationFrame(draw);
-  })();
-}
+// Easter egg: 3 click sul titolo -> tutto il contenuto cade a pezzi (fisico, trascinabile)
+// e i link smettono definitivamente di portare ai siti.
+let clicks = 0;
+let clickTimer = 0;
+let fallen = false;
+h1.addEventListener('click', () => {
+  if (fallen) return;
+  clicks++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => { clicks = 0; }, 600);
+  if (clicks >= 3) {
+    fallen = true;
+    const pieces = [document.querySelector('.id'), document.querySelector('main p'), ...document.querySelectorAll('.slot')];
+    createFallingText(pieces).catch(err => console.error('FallingText non caricato:', err));
+  }
+});
