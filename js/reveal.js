@@ -5,14 +5,20 @@ const avatarSlot = document.getElementById('avatar-slot');
 const overlay = document.getElementById('reveal-overlay');
 const mount = document.getElementById('lanyard-mount');
 let lanyardInstance = null;
+let openingFrame = 0;
 
 const openReveal = () => {
+  if (!overlay || !mount || !overlay.hidden) return;
+
   document.body.classList.add('revealing');
   overlay.hidden = false;
-  // aspetta un frame perche' l'overlay sia davvero layoutato/visibile prima
-  // di misurare il contenitore e creare il canvas three.js: era questa la
-  // causa piu' probabile per cui la card non si vedeva.
-  requestAnimationFrame(() => {
+  overlay.classList.remove('reveal-overlay--visible');
+
+  // Allow the overlay's initial hidden state to paint, then fade in the scene.
+  openingFrame = requestAnimationFrame(() => {
+    openingFrame = 0;
+    if (overlay.hidden) return;
+    overlay.classList.add('reveal-overlay--visible');
     try {
       lanyardInstance = createLanyard(mount, {
         frontImage: 'assets/profile-card.png',
@@ -35,7 +41,10 @@ const openReveal = () => {
 };
 
 const closeReveal = () => {
+  cancelAnimationFrame(openingFrame);
+  openingFrame = 0;
   overlay.hidden = true;
+  overlay.classList.remove('reveal-overlay--visible');
   document.body.classList.remove('revealing');
   lanyardInstance?.destroy();
   lanyardInstance = null;
@@ -58,10 +67,7 @@ if (avatarSlot) {
     wave: false,
     className: 'avatar-trigger',
     fillDirection: 'up',
-    onHold: () => {
-      if (!overlay.hidden) closeReveal();
-      else openReveal();
-    }
+    onHold: openReveal
   });
   avatarSlot.appendChild(button);
 }

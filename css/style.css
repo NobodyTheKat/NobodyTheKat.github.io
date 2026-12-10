@@ -65,16 +65,27 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
   to{opacity:1;filter:blur(0);transform:translateY(0)}
 }
 
-/* --- Overlay della lanyard card: fullscreen --- */
-.reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
+/* --- Animated lanyard reveal --- */
+.reveal-overlay{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:rgba(27,29,34,.88);opacity:0;
+  transition:opacity .35s cubic-bezier(.22,1,.36,1);
+}
 .reveal-overlay[hidden]{display:none}
+.reveal-overlay--visible{opacity:1}
 #lanyard-mount{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh}
-body.revealing main{display:none}
+body.revealing main{
+  opacity:0;transform:translateY(8px) scale(.99);pointer-events:none;
+  transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s linear .35s;
+  visibility:hidden;
+}
 
 @media (hover:hover) and (pointer:fine){:root{--cur:image-set(url(../assets/cursor.png) 2x) 2 2, auto}}
 @media (prefers-reduced-motion:reduce){
   .slot{transition:none;opacity:1;animation:none}
   main>p,#avatar-slot .hold-button{opacity:1;filter:none;animation:none;transform:none}
+  .reveal-overlay{transition:none}
+  body.revealing main{transition:none}
 }
 
 h1{user-select:none}
