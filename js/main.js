@@ -21,6 +21,46 @@ document.querySelectorAll('.slot').forEach(slot => {
   });
 });
 
+// Show how long ago the latest commit to this repository was made.
+const updated = document.getElementById('repo-updated');
+const updatedTime = updated?.querySelector('time');
+if (updated && updatedTime) {
+  const formatAge = date => {
+    const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+    if (seconds < 60) return `${seconds} s ago`;
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} h ago`;
+    const days = Math.floor(hours / 24);
+    if (days < 30) return `${days} d ago`;
+    const months = Math.floor(days / 30);
+    if (months < 12) return `${months} mo ago`;
+    return `${Math.floor(months / 12)} y ago`;
+  };
+
+  fetch('https://api.github.com/repos/NobodyTheKat/NobodyTheKat.github.io/commits?per_page=1', {
+    headers: { Accept: 'application/vnd.github+json' }
+  })
+    .then(response => {
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      return response.json();
+    })
+    .then(commits => {
+      const dateString = commits[0]?.commit?.committer?.date ?? commits[0]?.commit?.author?.date;
+      const date = dateString ? new Date(dateString) : null;
+      if (!date || Number.isNaN(date.getTime())) return;
+      const renderAge = () => {
+        updatedTime.textContent = formatAge(date);
+        updatedTime.dateTime = date.toISOString();
+      };
+      updated.hidden = false;
+      renderAge();
+      window.setInterval(renderAge, 60_000);
+    })
+    .catch(error => console.warn('Could not load repository update time:', error));
+}
+
 document.body.appendChild(
   createGradualBlur({
     position: 'bottom',
