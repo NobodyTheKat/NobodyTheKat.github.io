@@ -1,7 +1,7 @@
 // Porting vanilla, adattato, del componente "FallingText" di reactbits.dev.
 // Invece di spezzare del testo in parole/lettere generate, fa cadere elementi
-// DOM gia' esistenti (slot, paragrafi, ecc). matter-js viene caricato da CDN
-// solo quando serve davvero (al primo trigger), non al caricamento pagina.
+// DOM gia' esistenti (lettere, parole, slot...). matter-js viene caricato da
+// CDN solo quando serve davvero (al primo trigger), non al caricamento pagina.
 const STEP = 1000 / 120;
 const WALL = 400;
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -25,17 +25,25 @@ export async function createFallingText(elements, options = {}) {
     gravity: options.gravity ?? 1,
     bounciness: options.bounciness ?? 0.3,
     scatter: options.scatter ?? 0.6,
-    stagger: options.stagger ?? 0.04,
+    stagger: options.stagger ?? 0.03,
     order: options.order ?? 'random',
     draggable: options.draggable ?? true,
     mouseConstraintStiffness: options.mouseConstraintStiffness ?? 0.2,
     cursorPush: options.cursorPush ?? 0.5
   };
 
-  // Congela subito gli elementi nella loro posizione attuale (niente salto
-  // visivo mentre si aspetta che matter-js finisca di scaricarsi).
-  const pieces = elements.filter(Boolean).map(element => {
-    const r = element.getBoundingClientRect();
+  const valid = elements.filter(Boolean);
+
+  // PASSO 1: misura TUTTI i rettangoli mentre tutto e' ancora nel flusso
+  // normale della pagina (nessuna mutazione ancora) -- era il bug di prima:
+  // misurare e mutare nello stesso ciclo falsava le misure successive
+  // (reflow a meta' giro) causando dimensioni sbagliate e "teletrasporti".
+  const rects = valid.map(el => el.getBoundingClientRect());
+
+  // PASSO 2: ora congela ogni elemento esattamente dov'era.
+  const pieces = valid.map((element, i) => {
+    const r = rects[i];
+    element.style.animation = 'none'; // stacca eventuali animazioni CSS residue (forwards)
     element.style.position = 'fixed';
     element.style.left = '0';
     element.style.top = '0';
@@ -112,6 +120,24 @@ export async function createFallingText(elements, options = {}) {
     Matter.Body.setAngularVelocity(piece.body, (Math.random() - 0.5) * 0.12 * kick);
   };
 
+  // Rete di sicurezza: qualunque cosa succeda nessun pezzo puo' davvero
+  // "sparire" fuori dalla pagina.
+  const clampToViewport = () => {
+    for (const piece of pieces) {
+      const b = piece.body;
+      const maxX = innerWidth + 300, minX = -300;
+      const maxY = innerHeight + 300, minY = -300;
+      let { x, y } = b.position;
+      let changed = false;
+      if (x > maxX) { x = maxX; changed = true; } else if (x < minX) { x = minX; changed = true; }
+      if (y > maxY) { y = maxY; changed = true; } else if (y < minY) { y = minY; changed = true; }
+      if (changed) {
+        Matter.Body.setPosition(b, { x, y });
+        Matter.Body.setVelocity(b, { x: 0, y: 0 });
+      }
+    }
+  };
+
   const draw = alpha => {
     for (const piece of pieces) {
       const { body } = piece;
@@ -138,6 +164,7 @@ export async function createFallingText(elements, options = {}) {
       Matter.Engine.update(engine, STEP);
       accumulator -= STEP;
     }
+    clampToViewport();
     draw(accumulator / STEP);
     raf = requestAnimationFrame(frame);
   };
@@ -149,12 +176,12 @@ export async function createFallingText(elements, options = {}) {
   };
 
   const onDown = event => {
+    event.preventDefault();
     if (!o.draggable) return;
     const point = { x: event.clientX, y: event.clientY };
     const bodies = pieces.filter(p => p.released).map(p => p.body);
     const hit = Matter.Query.point(bodies, point)[0];
     if (!hit) return;
-    event.preventDefault();
     Matter.Sleeping.set(hit, false);
     const constraint = Matter.Constraint.create({
       pointA: point,

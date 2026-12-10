@@ -1,5 +1,6 @@
 import { createHoldButton } from './holdbutton.js';
 import { createLanyard } from './lanyard.js';
+import { state } from './state.js';
 
 const avatarSlot = document.getElementById('avatar-slot');
 const overlay = document.getElementById('reveal-overlay');
@@ -46,9 +47,9 @@ if (avatarSlot) {
     wave: false,
     className: 'avatar-trigger',
     fillDirection: 'up',
-    // tieni premuto per mostrare la card; tieni premuto di nuovo per chiuderla
-    // (niente "click fuori per chiudere", e niente doppia apertura)
     onHold: () => {
+      // una volta in ragdoll, la faccia non fa piu' comparire la card
+      if (state.fallen) return;
       if (lanyardInstance) closeReveal();
       else openReveal();
     }

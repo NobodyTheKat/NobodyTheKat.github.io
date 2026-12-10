@@ -65,3 +65,14 @@ body.revealing main{display:none}
   .slot{transition:none}
   .letter,p,.hotbar,#avatar-slot .hold-button{opacity:1;animation:none;transform:none}
 }
+
+
+/* --- Fix ragdoll: niente selezione testo / drag nativo, niente scroll
+   laterale, niente effetti hover residui una volta in modalita' "fallen" --- */
+h1{user-select:none}
+img{-webkit-user-drag:none;user-drag:none}
+.slot{-webkit-user-drag:none;user-drag:none}
+html.fallen,html.fallen body{overflow:hidden}
+html.fallen *{user-select:none;-webkit-user-drag:none}
+html.fallen .slot:hover{transform:none;outline:none}
+html.fallen .slot::before{opacity:0!important}
