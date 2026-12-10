@@ -1,5 +1,4 @@
 import { createGradualBlur } from './gradualblur.js';
-import { createAdminButton } from './adminbutton.js';
 
 // Split Text: spezza il titolo in span animati con delay scalare
 const h1 = document.getElementById('name');
@@ -33,5 +32,3 @@ document.body.appendChild(
     zIndex: 2
   })
 );
-
-document.body.appendChild(createAdminButton());
