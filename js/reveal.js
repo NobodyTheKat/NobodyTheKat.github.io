@@ -1,6 +1,5 @@
 import { createHoldButton } from './holdbutton.js';
 import { createLanyard } from './lanyard.js';
-import { state } from './state.js';
 
 const avatarSlot = document.getElementById('avatar-slot');
 const overlay = document.getElementById('reveal-overlay');
@@ -10,17 +9,28 @@ let lanyardInstance = null;
 const openReveal = () => {
   document.body.classList.add('revealing');
   overlay.hidden = false;
-  lanyardInstance = createLanyard(mount, {
-    frontImage: 'assets/profile-card.png',
-    backImage: 'assets/profile-card.png',
-    strapImage: 'assets/lanyard-strap.png',
-    imageFit: 'cover',
-    cardColor: '#2a2d35',
-    finish: 'glossy',
-    metal: 'silver',
-    size: 0.62,
-    anchor: 'center',
-    breeze: 0.6
+  // aspetta un frame perche' l'overlay sia davvero layoutato/visibile prima
+  // di misurare il contenitore e creare il canvas three.js: era questa la
+  // causa piu' probabile per cui la card non si vedeva.
+  requestAnimationFrame(() => {
+    try {
+      lanyardInstance = createLanyard(mount, {
+        frontImage: 'assets/profile-card.png',
+        backImage: 'assets/profile-card.png',
+        strapImage: 'assets/lanyard-strap.png',
+        imageFit: 'cover',
+        cardColor: '#2a2d35',
+        finish: 'glossy',
+        metal: 'silver',
+        size: 0.62,
+        anchor: 'center',
+        breeze: 0.6
+      });
+      if (!lanyardInstance) throw new Error('WebGL non disponibile');
+    } catch (err) {
+      console.error('Lanyard non creato:', err);
+      mount.innerHTML = '<img src="assets/profile-card.png" alt="NobodyTheKat" style="max-width:100%;max-height:100%;object-fit:contain">';
+    }
   });
 };
 
@@ -29,6 +39,7 @@ const closeReveal = () => {
   document.body.classList.remove('revealing');
   lanyardInstance?.destroy();
   lanyardInstance = null;
+  mount.innerHTML = '';
 };
 
 if (avatarSlot) {
@@ -48,9 +59,7 @@ if (avatarSlot) {
     className: 'avatar-trigger',
     fillDirection: 'up',
     onHold: () => {
-      // una volta in ragdoll, la faccia non fa piu' comparire la card
-      if (state.fallen) return;
-      if (lanyardInstance) closeReveal();
+      if (!overlay.hidden) closeReveal();
       else openReveal();
     }
   });
