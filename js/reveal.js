@@ -11,6 +11,7 @@ const openReveal = () => {
   if (!overlay || !mount || !overlay.hidden) return;
 
   document.body.classList.add('revealing');
+  document.documentElement.classList.add('revealing');
   overlay.hidden = false;
   overlay.classList.remove('reveal-overlay--visible');
 
@@ -46,6 +47,7 @@ const closeReveal = () => {
   overlay.hidden = true;
   overlay.classList.remove('reveal-overlay--visible');
   document.body.classList.remove('revealing');
+  document.documentElement.classList.remove('revealing');
   lanyardInstance?.destroy();
   lanyardInstance = null;
   mount.innerHTML = '';
