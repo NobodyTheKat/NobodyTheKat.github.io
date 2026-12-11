@@ -76,9 +76,9 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
 #lanyard-mount{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh}
 body.revealing main{display:none}
 
-/* Axe cursor everywhere on fine-pointer devices, with an explicit hotspot. */
+/* Axe cursor everywhere on fine-pointer devices, scaled to half-size. */
 @media (hover:hover) and (pointer:fine){
-  :root{--cur:url("../assets/cursor.png") 4 4, auto}
+  :root{--cur:url("../assets/cursor.png") 2 2, auto}
   html,body,*{cursor:var(--cur)!important}
 }
 @media (prefers-reduced-motion:reduce){
