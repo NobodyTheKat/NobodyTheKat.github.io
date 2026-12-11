@@ -6,13 +6,15 @@ const heading = document.getElementById('name');
 if (heading) createStrokeText(heading);
 
 // Spotlight Card: la posizione del mouse pilota il radial-gradient di ogni slot
- document.querySelectorAll('.slot').forEach(slot => {
-  slot.addEventListener('pointermove', e => {
-    const r = slot.getBoundingClientRect();
-    slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-    slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.slot').forEach(slot => {
+    slot.addEventListener('pointermove', e => {
+      const r = slot.getBoundingClientRect();
+      slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    });
   });
-});
+}
 
 // Show the age of the latest push to this repository.
 const updated = document.getElementById('repo-updated');
@@ -61,6 +63,18 @@ if (updated && updatedTime) {
       updated.removeAttribute('hidden');
     });
 }
+
+document.body.appendChild(
+  createGradualBlur({
+    position: 'top',
+    target: 'page',
+    height: '8rem',
+    strength: 2,
+    layers: 6,
+    tint: 'rgba(27,29,34,0.9)',
+    zIndex: 2
+  })
+);
 
 document.body.appendChild(
   createGradualBlur({

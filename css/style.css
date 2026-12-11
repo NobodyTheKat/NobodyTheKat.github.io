@@ -61,7 +61,7 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
 .slot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
   background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(78,238,212,.28),transparent 70%)}
 .slot:hover,.slot:focus-visible{background:var(--slot-hi);transform:translateY(-3px);outline:4px solid var(--diamond);outline-offset:2px}
-.slot:hover::before,.slot:focus-visible::before{opacity:1}
+@media (hover:hover) and (pointer:fine){.slot:hover::before,.slot:focus-visible::before{opacity:1}}
 .slot b{display:block;font-weight:400;font-size:1.4rem;color:var(--diamond)}
 .slot span{color:var(--muted);font-size:1.05rem;overflow-wrap:anywhere}
 
@@ -71,9 +71,10 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
 }
 
 /* --- Overlay della lanyard card: fullscreen --- */
-.reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
+.reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;touch-action:none;overscroll-behavior:none}
 .reveal-overlay[hidden]{display:none}
 #lanyard-mount{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh}
+html.revealing,body.revealing{overflow:hidden;overscroll-behavior:none}
 body.revealing main{display:none}
 
 @media (hover:hover) and (pointer:fine){:root{--cur:image-set(url(../assets/cursor.png) 2x) 2 2, auto}}
