@@ -1,20 +1,27 @@
 import { createGradualBlur } from './gradualblur.js';
-import { createStrokeText } from './stroketext.js';
 
-// Draw the page title as animated SVG lettering.
-const heading = document.getElementById('name');
-if (heading) createStrokeText(heading);
+// Split Text: spezza il titolo in span animati con delay scalare
+const h1 = document.getElementById('name');
+const chars = [...h1.textContent];
+h1.textContent = '';
+chars.forEach((ch, i) => {
+  const span = document.createElement('span');
+  span.className = 'letter';
+  span.style.setProperty('--i', i);
+  span.textContent = ch === ' ' ? '\u00A0' : ch;
+  h1.appendChild(span);
+});
 
-// Spotlight Card: la posizione del mouse pilota il radial-gradient di ogni slot
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.slot').forEach(slot => {
-    slot.addEventListener('pointermove', e => {
-      const r = slot.getBoundingClientRect();
-      slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-      slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-    });
+// Assign a stagger based on each card's position, so adding .slot links in
+// index.html needs no matching nth-child rule or other manual animation update.
+document.querySelectorAll('.slot').forEach((slot, index) => {
+  slot.style.animationDelay = `${0.45 + index * 0.07}s`;
+  slot.addEventListener('pointermove', e => {
+    const r = slot.getBoundingClientRect();
+    slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+    slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
   });
-}
+});
 
 // Show the age of the latest push to this repository.
 const updated = document.getElementById('repo-updated');
@@ -66,26 +73,12 @@ if (updated && updatedTime) {
 
 document.body.appendChild(
   createGradualBlur({
-    position: 'top',
-    target: 'page',
-    height: '8rem',
-    strength: 2,
-    layers: 6,
-    tint: 'rgba(27,29,34,0.9)',
-    autoHide: true,
-    zIndex: 2
-  })
-);
-
-document.body.appendChild(
-  createGradualBlur({
     position: 'bottom',
     target: 'page',
     height: '8rem',
     strength: 2,
     layers: 6,
     tint: 'rgba(27,29,34,0.9)',
-    autoHide: true,
     zIndex: 2
   })
 );
