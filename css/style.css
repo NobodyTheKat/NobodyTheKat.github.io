@@ -78,7 +78,7 @@ body.revealing main{display:none}
 
 /* Axe cursor everywhere on fine-pointer devices, scaled to half-size. */
 @media (hover:hover) and (pointer:fine){
-  :root{--cur:url("../assets/cursor.png") 2 2, auto}
+  :root{--cur:url("../assets/cursor.png") 1 1, auto}
   html,body,*{cursor:var(--cur)!important}
 }
 @media (prefers-reduced-motion:reduce){
