@@ -4,7 +4,7 @@
   --text:#e6e8ec; --muted:#9aa1ae; --diamond:#4eeed4; --diamond-dim:#1f8f80;
   --cur:auto;
 }
-*{box-sizing:border-box;cursor:var(--cur)}
+*{box-sizing:border-box}
 html{background:var(--bg)}
 body{
   margin:0;min-height:100vh;color:var(--text);
@@ -29,7 +29,7 @@ main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:clamp(2re
 .avatar-trigger img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .avatar-trigger .hold-button__clip,.avatar-trigger .hold-button__pulse{display:none!important}
 
-/* --- StrokeText-inspired reveal for the page title --- */
+/* --- BlurText-style reveal for the page title --- */
 h1{font-size:min(4rem,6.2vw);white-space:nowrap;min-width:0;line-height:1.2;margin:0;padding-bottom:.12em;
    font-weight:400;color:var(--diamond);text-shadow:.07em .07em 0 var(--diamond-dim);overflow:visible}
 .letter{display:inline-block;opacity:0;transform:translateY(.5em) scale(.9);
@@ -51,6 +51,13 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
   transition:transform .12s ease,background .12s ease;
   opacity:0;animation:nk-blur-up .75s cubic-bezier(.22,1,.36,1) both;
 }
+.slot:nth-child(1){animation-delay:.45s}
+.slot:nth-child(2){animation-delay:.52s}
+.slot:nth-child(3){animation-delay:.59s}
+.slot:nth-child(4){animation-delay:.66s}
+.slot:nth-child(5){animation-delay:.73s}
+.slot:nth-child(6){animation-delay:.8s}
+.slot:nth-child(7){animation-delay:.87s}
 .slot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
   background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(78,238,212,.28),transparent 70%)}
 .slot:hover,.slot:focus-visible{background:var(--slot-hi);transform:translateY(-3px);outline:4px solid var(--diamond);outline-offset:2px}
@@ -69,11 +76,14 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
 #lanyard-mount{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh}
 body.revealing main{display:none}
 
-@media (hover:hover) and (pointer:fine){:root{--cur:image-set(url(../assets/cursor.png) 2x 2x, auto)}}
+/* Axe cursor everywhere on fine-pointer devices, with an explicit hotspot. */
+@media (hover:hover) and (pointer:fine){
+  :root{--cur:url("../assets/cursor.png") 4 4, auto}
+  html,body,*{cursor:var(--cur)!important}
+}
 @media (prefers-reduced-motion:reduce){
   .slot{transition:none;opacity:1;animation:none}
   .letter,main>p,#avatar-slot .hold-button{opacity:1;filter:none;animation:none;transform:none}
-  #avatar-slot .avatar-trigger .hold-button__idle img{animation:none}
 }
 
 h1{user-select:none}
@@ -84,9 +94,4 @@ img{-webkit-user-drag:none;user-drag:none}
 #avatar-slot .hold-button.avatar-trigger{position:relative;display:block;overflow:hidden;line-height:0}
 #avatar-slot .avatar-trigger>.hold-button__label{position:absolute;inset:0;display:block;width:auto;height:auto;z-index:2}
 #avatar-slot .avatar-trigger .hold-button__idle{position:absolute;inset:0;display:block;width:auto;height:auto;opacity:1!important;filter:none!important}
-#avatar-slot .avatar-trigger .hold-button__idle img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;animation:avatar-enter .7s cubic-bezier(.22,1,.36,1) both}
-
-@keyframes avatar-enter{
-  from{opacity:0;filter:blur(8px);transform:translateY(12px) scale(.88)}
-  to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
-}
+#avatar-slot .avatar-trigger .hold-button__idle img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
