@@ -72,6 +72,7 @@ document.body.appendChild(
     strength: 2,
     layers: 6,
     tint: 'rgba(27,29,34,0.9)',
+    autoHide: true,
     zIndex: 2
   })
 );
@@ -84,6 +85,7 @@ document.body.appendChild(
     strength: 2,
     layers: 6,
     tint: 'rgba(27,29,34,0.9)',
+    autoHide: true,
     zIndex: 2
   })
 );
