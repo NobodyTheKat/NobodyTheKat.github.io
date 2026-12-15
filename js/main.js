@@ -26,6 +26,27 @@ document.querySelectorAll('.slot').forEach((slot, index) => {
   }
 });
 
+const schoolFolder = document.getElementById('school-folder');
+const schoolView = document.getElementById('school-view');
+const schoolBack = document.getElementById('school-back');
+const hotbar = schoolFolder?.closest('.hotbar');
+
+schoolFolder?.addEventListener('click', () => {
+  if (!schoolView || !hotbar || !schoolBack) return;
+  hotbar.hidden = true;
+  schoolView.hidden = false;
+  schoolFolder.setAttribute('aria-expanded', 'true');
+  schoolBack.focus();
+});
+
+schoolBack?.addEventListener('click', () => {
+  if (!schoolView || !hotbar || !schoolFolder) return;
+  schoolView.hidden = true;
+  hotbar.hidden = false;
+  schoolFolder.setAttribute('aria-expanded', 'false');
+  schoolFolder.focus();
+});
+
 // Show the age of the latest push to this repository.
 const updated = document.getElementById('repo-updated');
 const updatedTime = updated?.querySelector('time');
