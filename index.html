@@ -30,8 +30,17 @@
     <a class="slot" href="https://www.duolingo.com/profile/NobodyTheKat?via=share_profile_link" target="_blank" rel="noopener"><b>Duolingo</b><span>@nobodythekat</span></a>
     <a class="slot" href="https://discordapp.com/users/1327569855360008213" target="_blank" rel="noopener"><b>Discord</b><span>@nobodythecat</span></a>
     <a class="slot" href="https://github.com/NobodyTheKat/NobodyTheKat.github.io" target="_blank" rel="noopener"><b>Website files</b><span>my code</span></a>
-    <a class="slot" href="https://canva.link/y0ym7qx8slvasig" target="_blank" rel="noopener"><b>Presentation</b><span>it's for school</span></a>
+    <button class="slot" id="school-folder" type="button" aria-expanded="false" aria-controls="school-view"><b>School</b><span>Open folder</span></button>
   </nav>
+  <section class="school-view" id="school-view" aria-label="School folder" hidden>
+    <div class="school-toolbar">
+      <h2>School</h2>
+      <button class="folder-back" id="school-back" type="button">Back</button>
+    </div>
+    <nav class="hotbar" aria-label="School links">
+      <a class="slot" href="https://canva.link/y0ym7qx8slvasig" target="_blank" rel="noopener"><b>Presentation</b><span>it's for school</span></a>
+    </nav>
+  </section>
 </main>
 
 <div id="reveal-overlay" class="reveal-overlay" hidden>
