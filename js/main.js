@@ -76,6 +76,7 @@ const gradualBlurOptions = {
   height: '8rem',
   strength: 2,
   layers: 6,
+  autoHide: true,
   tint: 'rgba(27,29,34,0.9)',
   zIndex: 2
 };
