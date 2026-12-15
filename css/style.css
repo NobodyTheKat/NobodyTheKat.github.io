@@ -62,6 +62,10 @@ main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;col
   background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(78,238,212,.28),transparent 70%)}
 .slot:hover,.slot:focus-visible{background:var(--slot-hi);transform:translateY(-3px);outline:4px solid var(--diamond);outline-offset:2px}
 .slot:hover::before,.slot:focus-visible::before{opacity:1}
+@media (hover: none), (pointer: coarse){
+  .slot:hover:not(:focus-visible){background:var(--slot);transform:none;outline:none;outline-offset:0}
+  .slot:hover:not(:focus-visible)::before{opacity:0}
+}
 .slot b{display:block;font-weight:400;font-size:1.4rem;color:var(--diamond)}
 .slot span{color:var(--muted);font-size:1.05rem;overflow-wrap:anywhere}
 
