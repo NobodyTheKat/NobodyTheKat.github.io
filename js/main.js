@@ -14,13 +14,16 @@ chars.forEach((ch, i) => {
 
 // Assign a stagger based on each card's position, so adding .slot links in
 // index.html needs no matching nth-child rule or other manual animation update.
+const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 document.querySelectorAll('.slot').forEach((slot, index) => {
   slot.style.animationDelay = `${0.45 + index * 0.07}s`;
-  slot.addEventListener('pointermove', e => {
-    const r = slot.getBoundingClientRect();
-    slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-    slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-  });
+  if (hoverAvailable) {
+    slot.addEventListener('pointermove', e => {
+      const r = slot.getBoundingClientRect();
+      slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    });
+  }
 });
 
 // Show the age of the latest push to this repository.
@@ -81,12 +84,14 @@ const gradualBlurOptions = {
   zIndex: 2
 };
 
-document.body.appendChild(createGradualBlur({
-  ...gradualBlurOptions,
-  position: 'top'
-}));
+if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+  document.body.appendChild(createGradualBlur({
+    ...gradualBlurOptions,
+    position: 'top'
+  }));
 
-document.body.appendChild(createGradualBlur({
-  ...gradualBlurOptions,
-  position: 'bottom'
-}));
+  document.body.appendChild(createGradualBlur({
+    ...gradualBlurOptions,
+    position: 'bottom'
+  }));
+}
