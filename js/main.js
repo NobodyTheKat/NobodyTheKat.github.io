@@ -71,14 +71,21 @@ if (updated && updatedTime) {
     });
 }
 
-document.body.appendChild(
-  createGradualBlur({
-    position: 'bottom',
-    target: 'page',
-    height: '8rem',
-    strength: 2,
-    layers: 6,
-    tint: 'rgba(27,29,34,0.9)',
-    zIndex: 2
-  })
-);
+const gradualBlurOptions = {
+  target: 'page',
+  height: '8rem',
+  strength: 2,
+  layers: 6,
+  tint: 'rgba(27,29,34,0.9)',
+  zIndex: 2
+};
+
+document.body.appendChild(createGradualBlur({
+  ...gradualBlurOptions,
+  position: 'top'
+}));
+
+document.body.appendChild(createGradualBlur({
+  ...gradualBlurOptions,
+  position: 'bottom'
+}));
