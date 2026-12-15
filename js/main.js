@@ -16,7 +16,9 @@ chars.forEach((ch, i) => {
 // index.html needs no matching nth-child rule or other manual animation update.
 const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 document.querySelectorAll('.slot').forEach((slot, index) => {
-  slot.style.animationDelay = `${0.45 + index * 0.07}s`;
+  slot.style.animationDelay = slot.id === 'school-folder' || slot.closest('#school-view')
+    ? '0s'
+    : `${0.45 + index * 0.07}s`;
   if (hoverAvailable) {
     slot.addEventListener('pointermove', e => {
       const r = slot.getBoundingClientRect();
