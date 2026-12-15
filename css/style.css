@@ -42,6 +42,11 @@ main>p{max-width:34rem;margin:0 0 3rem;opacity:0;
 main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;color:var(--muted);animation-delay:.45s}
 .repo-updated time{color:var(--diamond)}
 .hotbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.hotbar[hidden],.school-view[hidden]{display:none}
+.school-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.school-toolbar h2{margin:0;font-size:1.6rem;font-weight:400;color:var(--diamond);text-shadow:.07em .07em 0 var(--diamond-dim)}
+.folder-back{padding:.55rem .8rem;color:#1b1d22;background:#8be9ff;border:4px solid #45b9d1;box-shadow:inset 4px 4px 0 #c4f5ff,inset -4px -4px 0 #3298b0;font:inherit;cursor:pointer}
+.folder-back:hover,.folder-back:focus-visible{background:#a5efff;outline:3px solid #c4f5ff;outline-offset:2px}
 
 /* --- "Spotlight Card" hover (hotbar slots) --- */
 .slot{
