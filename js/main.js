@@ -15,6 +15,7 @@ document.querySelectorAll('.slot').forEach((slot, index) => {
     ? '0s'
     : `${0.45 + index * 0.07}s`;
 });
+document.documentElement.classList.add('slots-ready');
 
 const schoolFolder = document.getElementById('school-folder');
 const schoolView = document.getElementById('school-view');
