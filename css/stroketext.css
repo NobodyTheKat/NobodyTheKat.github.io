@@ -11,6 +11,12 @@ html.js #name:not(.stroke-text-ready) { visibility: hidden; }
 
 .stroke-text__svg--ready {
   visibility: visible;
+  animation: nk-stroke-enter .5s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes nk-stroke-enter {
+  from { opacity: 0; transform: translateY(0.12em) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .stroke-text__char {
@@ -34,6 +40,8 @@ html.js #name:not(.stroke-text-ready) { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stroke-text__svg--ready { animation: none; }
+
   .stroke-text__char {
     fill: currentColor;
     stroke-dashoffset: 0;
