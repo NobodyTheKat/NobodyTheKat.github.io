@@ -14,18 +14,10 @@ chars.forEach((ch, i) => {
 
 // Assign a stagger based on each card's position, so adding .slot links in
 // index.html needs no matching nth-child rule or other manual animation update.
-const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 document.querySelectorAll('.slot').forEach((slot, index) => {
   slot.style.animationDelay = slot.closest('#school-view')
     ? '0s'
     : `${0.45 + index * 0.07}s`;
-  if (hoverAvailable) {
-    slot.addEventListener('pointermove', e => {
-      const r = slot.getBoundingClientRect();
-      slot.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-      slot.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-    });
-  }
 });
 
 const schoolFolder = document.getElementById('school-folder');
