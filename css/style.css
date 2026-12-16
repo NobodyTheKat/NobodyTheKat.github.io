@@ -4,7 +4,7 @@
   --text:#e6e8ec; --muted:#9aa1ae; --diamond:#4eeed4; --diamond-dim:#1f8f80;
   --cur:auto;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
 button,input,select,textarea{font:inherit}
 html{background:var(--bg)}
 body{
