@@ -60,6 +60,7 @@ if (updated && updatedTime) {
 
   // Keep the label visible even if GitHub's API is unavailable or rate-limited.
   updated.hidden = false;
+  updated.style.visibility = 'visible';
   updatedTime.textContent = 'checking…';
 
   fetch('https://api.github.com/repos/NobodyTheKat/NobodyTheKat.github.io', {
