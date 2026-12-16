@@ -1,4 +1,5 @@
 /* StrokeText-inspired SVG heading treatment (vanilla JS adaptation). */
+html.js #name:not(.stroke-text-ready) { visibility: hidden; }
 .stroke-text__svg {
   display: block;
   width: 100%;
@@ -16,6 +17,9 @@
   fill: transparent;
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
+}
+
+.stroke-text__svg--ready .stroke-text__char {
   animation:
     nk-stroke-draw 1.6s cubic-bezier(.16, 1, .3, 1) calc(var(--char-index) * 50ms) forwards,
     nk-stroke-fill .45s ease calc(1.8s + var(--char-index) * 50ms) forwards;
