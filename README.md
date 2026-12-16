@@ -31,16 +31,6 @@ Hi, I'm NobodyTheKat. I like using cybersecurity basics like `nmap` and Kali, an
 └── README.md
 ```
 
-## Customize
-
-- **Links and text:** edit `index.html`. Each link is one `<a class="slot">` block.
-- **Colors and layout:** edit the variables at the top of `css/style.css`.
-- **Cursor:** replace `assets/cursor.png` (max 128×128 px). The hotspot is set in `css/style.css` (`3 4`, the tip of the axe).
-
-## Deploy
-
-The site is served by GitHub Pages straight from the `main` branch, root folder. Every push goes live in about a minute.
-
 ## Credits
 
 - Font: [typeface-minecraft](https://github.com/South-Paw/typeface-minecraft) by South-Paw
