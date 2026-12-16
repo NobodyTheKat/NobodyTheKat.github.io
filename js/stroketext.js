@@ -6,7 +6,10 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  */
 export function createStrokeText(heading) {
   const label = heading.textContent.trim();
-  if (!label || !document.createElementNS) return;
+  if (!label || !document.createElementNS) {
+    heading.classList.add('stroke-text-ready');
+    return;
+  }
 
   const svg = document.createElementNS(SVG_NS, 'svg');
   const text = document.createElementNS(SVG_NS, 'text');
@@ -57,6 +60,7 @@ export function createStrokeText(heading) {
     svg.setAttribute('height', String(height));
     heading.style.width = `min(100%, ${width}px)`;
     svg.classList.add('stroke-text__svg--ready');
+    heading.classList.add('stroke-text-ready');
   };
 
   if (document.fonts?.ready) {
