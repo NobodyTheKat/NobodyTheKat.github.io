@@ -30,7 +30,7 @@ main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:clamp(2re
 .avatar-trigger img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .avatar-trigger .hold-button__clip,.avatar-trigger .hold-button__pulse{display:none!important}
 
-/* --- BlurText-style reveal for the page title --- */
+/* --- StrokeText title --- */
 h1{font-size:min(4rem,6.2vw);white-space:nowrap;min-width:0;line-height:1.2;margin:0;padding-bottom:.12em;
    font-weight:400;color:var(--diamond);text-shadow:.07em .07em 0 var(--diamond-dim);overflow:visible}
 
@@ -90,7 +90,7 @@ body.revealing main{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .slot{transition:none;opacity:1;animation:none}
-  .letter,main>p,#avatar-slot .hold-button{opacity:1;filter:none;animation:none;transform:none}
+  main>p,#avatar-slot .hold-button{opacity:1;filter:none;animation:none;transform:none}
 }
 
 h1{user-select:none}
