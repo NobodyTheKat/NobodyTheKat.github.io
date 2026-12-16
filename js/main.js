@@ -1,5 +1,9 @@
 import { createGradualBlur } from './gradualblur.js';
 
+document.addEventListener('dragstart', event => {
+  if (event.target instanceof HTMLImageElement) event.preventDefault();
+});
+
 // Split Text: spezza il titolo in span animati con delay scalare
 const h1 = document.getElementById('name');
 const chars = [...h1.textContent];
