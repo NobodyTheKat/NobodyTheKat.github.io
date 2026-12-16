@@ -31,16 +31,6 @@ Hi, I'm NobodyTheKat. I like using cybersecurity basics like `nmap` and Kali, an
 └── README.md
 ```
 
-## Run locally
-
-```bash
-git clone https://github.com/NobodyTheKat/NobodyTheKat.github.io.git
-cd NobodyTheKat.github.io
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
 ## Customize
 
 - **Links and text:** edit `index.html`. Each link is one `<a class="slot">` block.
