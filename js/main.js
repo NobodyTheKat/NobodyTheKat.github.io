@@ -39,6 +39,9 @@ schoolFolder?.addEventListener('click', () => {
 
 schoolBack?.addEventListener('click', () => {
   if (!schoolView || !hotbar || !schoolFolder) return;
+  hotbar.querySelectorAll('.slot').forEach(slot => {
+    slot.style.animationDelay = '0s';
+  });
   schoolView.hidden = true;
   hotbar.hidden = false;
   schoolFolder.setAttribute('aria-expanded', 'false');
