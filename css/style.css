@@ -97,7 +97,7 @@ body.revealing main{display:none}
 }
 
 h1{user-select:none}
-img{-webkit-user-drag:none;user-drag:none}
+img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
 .slot{-webkit-user-drag:none;user-drag:none}
 
 /* Give the avatar's visible label its own full-size layer, independent of HoldButton's grid labels. */
