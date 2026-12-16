@@ -28,7 +28,7 @@ main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:clamp(2re
 .avatar-trigger .hold-button__label,.avatar-trigger .hold-button__label--fill{width:100%;height:100%}
 .avatar-trigger .hold-button__idle{display:flex;align-items:center;justify-content:center;width:100%;height:100%;opacity:1!important;filter:none!important}
 .avatar-trigger .hold-button__done{display:none!important}
-.avatar-trigger img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.avatar-trigger img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;animation:nk-avatar-enter .65s cubic-bezier(.16,1,.3,1) .1s both}
 .avatar-trigger .hold-button__clip,.avatar-trigger .hold-button__pulse{display:none!important}
 
 /* --- StrokeText title --- */
@@ -80,6 +80,11 @@ html.js:not(.slots-ready) .slot{animation-play-state:paused}
   to{opacity:1;filter:blur(0);transform:translateY(0)}
 }
 
+@keyframes nk-avatar-enter{
+  from{opacity:0;transform:scale(.82)}
+  to{opacity:1;transform:scale(1)}
+}
+
 /* --- Overlay della lanyard card: fullscreen --- */
 .reveal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
 .reveal-overlay[hidden]{display:none}
@@ -94,6 +99,7 @@ body.revealing main{display:none}
 @media (prefers-reduced-motion:reduce){
   .slot{transition:none;opacity:1;animation:none}
   main>p,#avatar-slot .hold-button{opacity:1;filter:none;animation:none;transform:none}
+  #avatar-slot .avatar-trigger img{animation:none;opacity:1;transform:none}
 }
 
 h1{user-select:none}
