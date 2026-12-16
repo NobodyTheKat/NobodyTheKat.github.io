@@ -40,6 +40,7 @@ main>p{max-width:34rem;margin:0 0 3rem;opacity:0;
   animation:nk-blur-up .8s cubic-bezier(.22,1,.36,1) .35s both}
 main>p.repo-updated{margin-top:-2.5rem;margin-bottom:2.5rem;font-size:.85rem;color:var(--muted);animation-delay:.45s}
 .repo-updated time{color:var(--diamond)}
+html.js #repo-updated[hidden]{display:block;visibility:hidden}
 .hotbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
 .hotbar[hidden],.school-view[hidden]{display:none}
 .school-view .hotbar{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
