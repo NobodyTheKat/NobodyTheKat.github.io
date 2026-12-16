@@ -20,7 +20,9 @@ export function createStrokeText(heading) {
     const paddingBottom = Number.parseFloat(computed.paddingBottom) || 0;
     const width = Math.max(1, heading.clientWidth);
     const height = Math.max(1, heading.clientHeight - paddingTop - paddingBottom);
+    const outerHeight = heading.getBoundingClientRect().height;
     heading.style.width = `${width}px`;
+    heading.style.height = `${outerHeight}px`;
     const svg = document.createElementNS(SVG_NS, 'svg');
     const text = document.createElementNS(SVG_NS, 'text');
 
@@ -70,6 +72,9 @@ export function createStrokeText(heading) {
     const measuredWidth = bounds.width + padding * 2;
     const measuredHeight = bounds.height + padding * 2;
     svg.setAttribute('viewBox', `${bounds.x - padding} ${bounds.y - padding} ${measuredWidth} ${measuredHeight}`);
+    svg.setAttribute('width', String(measuredWidth));
+    svg.setAttribute('height', String(measuredHeight));
+    heading.style.width = `min(100%, ${measuredWidth}px)`;
     svg.classList.add('stroke-text__svg--ready');
     heading.classList.add('stroke-text-ready');
   };
