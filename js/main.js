@@ -1,20 +1,12 @@
 import { createGradualBlur } from './gradualblur.js';
+import { createStrokeText } from './stroketext.js';
 
 document.addEventListener('dragstart', event => {
   if (event.target instanceof HTMLImageElement) event.preventDefault();
 });
 
-// Split Text: spezza il titolo in span animati con delay scalare
 const h1 = document.getElementById('name');
-const chars = [...h1.textContent];
-h1.textContent = '';
-chars.forEach((ch, i) => {
-  const span = document.createElement('span');
-  span.className = 'letter';
-  span.style.setProperty('--i', i);
-  span.textContent = ch === ' ' ? '\u00A0' : ch;
-  h1.appendChild(span);
-});
+if (h1) createStrokeText(h1);
 
 // Assign a stagger based on each card's position, so adding .slot links in
 // index.html needs no matching nth-child rule or other manual animation update.
