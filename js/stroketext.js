@@ -20,6 +20,7 @@ export function createStrokeText(heading) {
     const paddingBottom = Number.parseFloat(computed.paddingBottom) || 0;
     const width = Math.max(1, heading.clientWidth);
     const height = Math.max(1, heading.clientHeight - paddingTop - paddingBottom);
+    heading.style.width = `${width}px`;
     const svg = document.createElementNS(SVG_NS, 'svg');
     const text = document.createElementNS(SVG_NS, 'text');
 
